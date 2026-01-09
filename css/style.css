@@ -1,0 +1,103 @@
+ /* Logo Card Styles */
+    .logo-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+        width: 120px;
+    }
+
+    .logo-inner {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1rem;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .logo-card:hover .logo-inner {
+        transform: scale(1.1);
+        border-color: #135bec;
+        box-shadow: 0 10px 25px rgba(19, 91, 236, 0.2);
+    }
+
+    .logo-text {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: #475569;
+        text-align: center;
+    }
+
+    .dark .logo-text {
+        color: #cbd5e1;
+    }
+
+    /* Scrolling Animation */
+    .logo-scroll-container {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .logo-scroll,
+    .logo-scroll-reverse {
+        width: 100%;
+    }
+
+    .logo-track {
+        animation: scroll-left 30s linear infinite;
+        width: max-content;
+    }
+
+    .logo-track-reverse {
+        animation: scroll-right 30s linear infinite;
+        width: max-content;
+    }
+
+    @keyframes scroll-left {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    @keyframes scroll-right {
+        0% {
+            transform: translateX(-50%);
+        }
+        100% {
+            transform: translateX(0);
+        }
+    }
+
+    /* Pause on hover */
+    .logo-track:hover,
+    .logo-track-reverse:hover {
+        animation-play-state: paused;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .logo-card {
+            width: 100px;
+        }
+        
+        .logo-inner {
+            width: 64px;
+            height: 64px;
+        }
+        
+        .logo-text {
+            font-size: 0.75rem;
+        }
+
+        .logo-track,
+        .logo-track-reverse {
+            animation-duration: 20s;
+        }
+    }
